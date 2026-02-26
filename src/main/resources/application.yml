@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: TaskTracker
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/tasktracker
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 10
+
+  jpa:
+    show-sql: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        format_sql: false
+  logging:
+    level:
+      org.hibernate.SQL: ERROR
+      org.hibernate.type.descriptor.sql.BasicBinder: ERROR
