@@ -8,6 +8,7 @@ import com.blk.tasktracker.mapper.TaskMapper;
 import com.blk.tasktracker.model.Task;
 import com.blk.tasktracker.model.enums.TaskStatus;
 import com.blk.tasktracker.repository.TaskRepository;
+import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
@@ -48,6 +49,10 @@ public class TaskServiceIml implements TaskService {
         // Шаг 2: Сохраняем в базу данных
         Task savedTask = taskRepository.save(task);
 
+        // Вручную устанавливаем даты (вместо @CreationTimestamp)
+        task.setCreatedAt(LocalDateTime.now());
+        task.setUpdatedAt(LocalDateTime.now());
+
         log.info("Задача создана с ID: {}", savedTask.getId());
 
         // Шаг 3: Конвертируем Entity обратно в Response DTO
@@ -72,7 +77,7 @@ public class TaskServiceIml implements TaskService {
     }
 
     @Override
-    public TaskResponseDto getTaskById(UUID id) {
+    public TaskResponseDto getTaskById(String id) {
         log.info("Поиск задачи по ID: {}", id);
 
         Task task = taskRepository.findById(id)
@@ -84,7 +89,7 @@ public class TaskServiceIml implements TaskService {
     }
 
     @Override
-    public TaskResponseDto updateTask(UUID id, TaskRequestDto taskRequestDto) {
+    public TaskResponseDto updateTask(String id, TaskRequestDto taskRequestDto) {
         log.info("Обновление задачи с ID: {}", id);
 
         if (taskRequestDto.title() == null && taskRequestDto.description() == null) {
@@ -117,7 +122,7 @@ public class TaskServiceIml implements TaskService {
     }
 
     @Override
-    public void deleteTask(UUID id) {
+    public void deleteTask(String id) {
         log.info("Удаление задачи с ID: {}", id);
 
         if (!taskRepository.existsById(id)) {
@@ -131,7 +136,7 @@ public class TaskServiceIml implements TaskService {
     }
 
     @Override
-    public TaskResponseDto updateTaskStatus(UUID id, TaskStatus newStatus) {
+    public TaskResponseDto updateTaskStatus(String id, TaskStatus newStatus) {
 
         Task task = taskRepository.findById(id)
             .orElseThrow(() -> new TaskNotFoundException("Задача не найдена: " + id));

@@ -35,13 +35,13 @@ public class GetTaskServiceTest {
     @InjectMocks
     private TaskServiceIml taskService;
 
-    private UUID taskId;
+    private String taskId;
     private Task task;
     private TaskResponseDto response;
 
     @BeforeEach
     void setUp() {
-        taskId = UUID.randomUUID();
+        taskId = "507f1f77bcf86cd799439011";
         task = Task.builder()
             .id(taskId)
             .title(TITLE)
@@ -87,7 +87,7 @@ public class GetTaskServiceTest {
     void getAllTasks_ShouldReturnList_WhenTasksExist() {
         // Arrange
         Task task2 = Task.builder()
-            .id(UUID.randomUUID())
+            .id("507f1f77bcf86cd799439012")
             .title("Другая задача")
             .description("Другое описание")
             .taskStatus(TaskStatus.IN_PROGRESS)

@@ -41,13 +41,13 @@ public class TaskControllerUpdateTest {
     private TaskService taskService;
 
     private static final String BASE_URL = "/api/tasks";
-    private UUID taskId;
+    private String taskId;
     private TaskRequestDto validRequest;
     private TaskResponseDto updatedResponse;
 
     @BeforeEach
     void setUp() {
-        taskId = UUID.randomUUID();
+        taskId = "507f1f77bcf86cd799439011";
 
         validRequest = TaskRequestDto.builder()
             .title("Обновленный заголовок")
@@ -67,7 +67,7 @@ public class TaskControllerUpdateTest {
     @Test
     void updateTask_ShouldReturn200_WhenValidRequest() throws Exception {
         // Arrange
-        when(taskService.updateTask(any(UUID.class), any(TaskRequestDto.class)))
+        when(taskService.updateTask(any(String.class), any(TaskRequestDto.class)))
             .thenReturn(updatedResponse);
 
         // Act & Assert
@@ -83,7 +83,7 @@ public class TaskControllerUpdateTest {
     @Test
     void updateTask_ShouldReturn404_WhenTaskNotFound() throws Exception {
         // Arrange
-        when(taskService.updateTask(any(UUID.class), any(TaskRequestDto.class)))
+        when(taskService.updateTask(any(String.class), any(TaskRequestDto.class)))
             .thenThrow(new TaskNotFoundException("Задача не найдена с ID: " + taskId));
 
         // Act & Assert
@@ -97,7 +97,7 @@ public class TaskControllerUpdateTest {
     @Test
     void updateTask_ShouldReturn400_WhenTitleAlreadyExists() throws Exception {
         // Arrange
-        when(taskService.updateTask(any(UUID.class), any(TaskRequestDto.class)))
+        when(taskService.updateTask(any(String.class), any(TaskRequestDto.class)))
             .thenThrow(new BadRequestException("Задача с таким названием уже существует"));
 
         // Act & Assert

@@ -5,7 +5,7 @@ import com.blk.tasktracker.dto.request.TaskRequestDto;
 import com.blk.tasktracker.dto.response.TaskResponseDto;
 import com.blk.tasktracker.model.enums.TaskStatus;
 import java.util.List;
-import java.util.UUID;
+
 
 public interface TaskService {
 
@@ -13,11 +13,11 @@ public interface TaskService {
 
     List<TaskResponseDto> getAllTasks();
 
-    TaskResponseDto getTaskById(UUID id);
+    TaskResponseDto getTaskById(String id);
 
-    TaskResponseDto updateTask(UUID id, TaskRequestDto taskRequestDto);
+    TaskResponseDto updateTask(String id, TaskRequestDto taskRequestDto);
 
-    void deleteTask(UUID id);
+    void deleteTask(String id);
 
-    TaskResponseDto updateTaskStatus(UUID id, TaskStatus newStatus);
+    TaskResponseDto updateTaskStatus(String id, TaskStatus newStatus);
 }

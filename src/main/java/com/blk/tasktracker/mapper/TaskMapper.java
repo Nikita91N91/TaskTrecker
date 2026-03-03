@@ -16,5 +16,9 @@ public interface TaskMapper {
     @Mapping(target = "updatedAt", source = "updatedAt")
     TaskResponseDto toTaskResponseDto(Task task);
 
+    @Mapping(target = "taskStatus", constant = "TODO")
+    @Mapping(target = "id", ignore = true)  // MongoDB сгенерирует сама
+    @Mapping(target = "createdAt", ignore = true)  // Заполним в сервисе
+    @Mapping(target = "updatedAt", ignore = true)  // Заполним в сервисе
     Task toTask(TaskRequestDto taskRequestDto);
 }

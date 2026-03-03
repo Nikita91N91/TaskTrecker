@@ -40,7 +40,7 @@ public class UpdateTaskServiceTest {
     @InjectMocks
     private TaskServiceIml taskService;
 
-    private UUID taskId;
+    private String taskId;
     private Task existingTask;
     private TaskRequestDto updateRequest;
     private Task updatedTask;
@@ -48,7 +48,7 @@ public class UpdateTaskServiceTest {
 
     @BeforeEach
     void setUp() {
-        taskId = UUID.randomUUID();
+        taskId = "507f1f77bcf86cd799439011";
 
         existingTask = Task.builder()
             .id(taskId)

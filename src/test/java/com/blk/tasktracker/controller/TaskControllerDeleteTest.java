@@ -32,11 +32,11 @@ public class TaskControllerDeleteTest {
     private TaskService taskService;
 
     private static final String BASE_URL = "/api/tasks";
-    private UUID taskId;
+    private String taskId;
 
     @BeforeEach
     void setUp() {
-        taskId = UUID.randomUUID();
+        taskId = "507f1f77bcf86cd799439011";
     }
 
     @Test

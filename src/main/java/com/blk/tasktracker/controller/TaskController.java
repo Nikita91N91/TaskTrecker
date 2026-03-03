@@ -54,7 +54,7 @@ public class TaskController {
     @GetMapping("/{id}")
     @Operation(summary = "Получить задачу по ID")
     @TaskApiResponses
-    public ResponseEntity<TaskResponseDto> getTaskById(@PathVariable UUID id) {
+    public ResponseEntity<TaskResponseDto> getTaskById(@PathVariable String id) {
         return ResponseEntity.ok(taskService.getTaskById(id));
     }
 
@@ -62,7 +62,7 @@ public class TaskController {
     @Operation(summary = "Обновить задачу")
     @TaskApiResponses
     public ResponseEntity<TaskResponseDto> updateTask(
-        @PathVariable UUID id,
+        @PathVariable String id,
         @Valid @RequestBody TaskRequestDto requestDto) {
         return ResponseEntity.ok(taskService.updateTask(id, requestDto));
     }
@@ -71,7 +71,7 @@ public class TaskController {
     @Operation(summary = "Удалить задачу")
     @TaskApiResponses
     @ApiResponse(responseCode = "204", description = "Задача успешно удалена")
-    public ResponseEntity<Void> deleteTask(@PathVariable UUID id) {
+    public ResponseEntity<Void> deleteTask(@PathVariable String id) {
         taskService.deleteTask(id);
         return ResponseEntity.noContent().build();
     }
@@ -79,7 +79,7 @@ public class TaskController {
     @PatchMapping("/{id}/status")
     @Operation(summary = "Изменить статус задачи")
     public ResponseEntity<TaskResponseDto> updateTaskStatus(
-        @PathVariable UUID id,
+        @PathVariable String id,
         @RequestParam TaskStatus status) {
         return ResponseEntity.ok(taskService.updateTaskStatus(id, status));
     }

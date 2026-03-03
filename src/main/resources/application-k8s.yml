@@ -1,0 +1,10 @@
+spring:
+  data:
+    mongodb:
+      host: ${SPRING_DATA_MONGODB_HOST:mongodb-service}
+      port: ${SPRING_DATA_MONGODB_PORT:27017}
+      database: ${SPRING_DATA_MONGODB_DATABASE:tasktracker}
+
+logging:
+  level:
+    com.blk.tasktracker: DEBUG

@@ -37,12 +37,12 @@ public class TaskControllerUpdateStatusTest {
     private TaskService taskService;
 
     private static final String BASE_URL = "/api/tasks";
-    private UUID taskId;
+    private String taskId;
     private TaskResponseDto response;
 
     @BeforeEach
     void setUp() {
-        taskId = UUID.randomUUID();
+        taskId = "507f1f77bcf86cd799439011";
 
         response = TaskResponseDto.builder()
             .id(taskId)
@@ -57,7 +57,7 @@ public class TaskControllerUpdateStatusTest {
     @Test
     void updateTaskStatus_ShouldReturn200_WhenValidTransition() throws Exception {
         // Arrange
-        when(taskService.updateTaskStatus(any(UUID.class), any(TaskStatus.class)))
+        when(taskService.updateTaskStatus(any(String.class), any(TaskStatus.class)))
             .thenReturn(response);
 
         // Act & Assert
@@ -71,7 +71,7 @@ public class TaskControllerUpdateStatusTest {
     @Test
     void updateTaskStatus_ShouldReturn404_WhenTaskNotFound() throws Exception {
         // Arrange
-        when(taskService.updateTaskStatus(any(UUID.class), any(TaskStatus.class)))
+        when(taskService.updateTaskStatus(any(String.class), any(TaskStatus.class)))
             .thenThrow(new TaskNotFoundException("Задача не найдена с ID: " + taskId));
 
         // Act & Assert
@@ -84,7 +84,7 @@ public class TaskControllerUpdateStatusTest {
     @Test
     void updateTaskStatus_ShouldReturn400_WhenInvalidTransition() throws Exception {
         // Arrange
-        when(taskService.updateTaskStatus(any(UUID.class), any(TaskStatus.class)))
+        when(taskService.updateTaskStatus(any(String.class), any(TaskStatus.class)))
             .thenThrow(new BadRequestException("Нельзя изменить выполненную задачу"));
 
         // Act & Assert

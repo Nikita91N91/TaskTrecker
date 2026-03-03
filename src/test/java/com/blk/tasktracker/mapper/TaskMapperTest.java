@@ -17,14 +17,14 @@ class TaskMapperTest {
 
     private final TaskMapper mapper = Mappers.getMapper(TaskMapper.class);
 
-    private UUID taskId;
+    private String taskId;
     private LocalDateTime now;
     private Task task;
     private TaskRequestDto requestDto;
 
     @BeforeEach
     void setUp() {
-        taskId = UUID.randomUUID();
+        taskId = "507f1f77bcf86cd799439011";
         now = LocalDateTime.now();
 
         // Создаем Task для теста toTaskResponseDto
@@ -53,7 +53,8 @@ class TaskMapperTest {
         assertThat(responseDto.id()).isEqualTo(taskId);
         assertThat(responseDto.title()).isEqualTo("Test Title");
         assertThat(responseDto.description()).isEqualTo("Test Description");
-        assertThat(responseDto.taskStatus()).isEqualTo(TaskStatus.IN_PROGRESS);  // Статус сохранился!
+        assertThat(responseDto.taskStatus()).isEqualTo(
+            TaskStatus.IN_PROGRESS);  // Статус сохранился!
         assertThat(responseDto.createdAt()).isEqualTo(now);
         assertThat(responseDto.updatedAt()).isEqualTo(now);
     }

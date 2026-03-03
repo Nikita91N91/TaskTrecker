@@ -1,12 +1,13 @@
 package com.blk.tasktracker.repository;
 
 import com.blk.tasktracker.model.Task;
-import java.util.UUID;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.stereotype.Repository;
 
-public interface TaskRepository extends JpaRepository<Task, UUID> {
+@Repository
+public interface TaskRepository extends MongoRepository<Task, String> {
 
     boolean existsByTitle(String title);
 
-    boolean existsByTitleAndIdNot(String title, UUID id);
+    boolean existsByTitleAndIdNot(String title, String id);
 }

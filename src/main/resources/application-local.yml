@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: TaskTracker
+
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: tasktracker
+
+  logging:
+    level:
+      org.hibernate.SQL: ERROR
+      org.hibernate.type.descriptor.sql.BasicBinder: ERROR

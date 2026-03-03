@@ -42,11 +42,11 @@ public class CreateTaskServiceTest {
     private TaskRequestDto validRequest;
     private Task task;
     private TaskResponseDto response;
-    private UUID taskId;
+    private String taskId;
 
     @BeforeEach
     void setUp() {
-        taskId = UUID.randomUUID();
+        taskId = "507f1f77bcf86cd799439011";
         validRequest = TaskRequestDto.builder()
             .title(VALID_TITLE)
             .description(VALID_DESCRIPTION)

@@ -36,13 +36,13 @@ public class TaskControllerGetAllTest {
 
     private static final String BASE_URL = "/api/tasks";
     private List<TaskResponseDto> taskList;
-    private UUID taskId1;
-    private UUID taskId2;
+    private String taskId1;
+    private String taskId2;
 
     @BeforeEach
     void setUp() {
-        taskId1 = UUID.randomUUID();
-        taskId2 = UUID.randomUUID();
+        taskId1 = "507f1f77bcf86cd799439011";
+        taskId2 = "507f1f77bcf86cd799439012";
 
         TaskResponseDto task1 = TaskResponseDto.builder()
             .id(taskId1)

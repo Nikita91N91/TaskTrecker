@@ -5,7 +5,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
-import java.util.UUID;
 import lombok.Builder;
 
 
@@ -13,7 +12,7 @@ import lombok.Builder;
 public record TaskResponseDto(
 
     @NotNull
-    UUID id,
+    String id,
 
     @Schema(description = "Название задачи", example = "Чтение")
     @NotBlank(message = "Название задачи обязательно")

@@ -5,7 +5,6 @@ import com.blk.tasktracker.exception.InternalServerException;
 import com.blk.tasktracker.exception.TaskNotFoundException;
 import com.blk.tasktracker.exception.UnauthorizedException;
 import lombok.extern.slf4j.Slf4j;
-import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -72,10 +71,4 @@ public class RestExceptionHandler {
         return new ErrorResponseDto(message);
     }
 
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ExceptionHandler(ConstraintViolationException.class)
-    public ErrorResponseDto handleConstraintViolation(ConstraintViolationException e) {
-        log.warn("Constraint violation: {}", e.getMessage());
-        return new ErrorResponseDto(e.getMessage());
-    }
 }

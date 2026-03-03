@@ -2,22 +2,12 @@ spring:
   application:
     name: TaskTracker
 
-  datasource:
-    url: jdbc:postgresql://localhost:5433/tasktracker
-    username: postgres
-    password: postgres
-    driver-class-name: org.postgresql.Driver
-    hikari:
-      connection-timeout: 30000
-      maximum-pool-size: 10
+  data:
+    mongodb:
+      host: ${SPRING_DATA_MONGODB_HOST:localhost}
+      port: ${SPRING_DATA_MONGODB_PORT:27017}
+      database: ${SPRING_DATA_MONGODB_DATABASE:tasktracker}
 
-  jpa:
-    show-sql: false
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
-    properties:
-      hibernate:
-        format_sql: false
-  logging:
-    level:
-      org.hibernate.SQL: ERROR
-      org.hibernate.type.descriptor.sql.BasicBinder: ERROR
+logging:
+  level:
+    com.blk.tasktracker: DEBUG
